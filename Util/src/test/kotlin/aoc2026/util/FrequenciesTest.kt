@@ -43,6 +43,22 @@ class FrequenciesTest {
     @Test
     fun `negative n is rejected`() {
         assertFailsWith<IllegalArgumentException> { listOf(1, 2, 3).mostCommon(-1) }
+        assertFailsWith<IllegalArgumentException> { listOf(1, 2, 3).leastCommon(-1) }
+    }
+
+    @Test
+    fun `least common returns values ordered by frequency`() {
+        val values = listOf(1, 2, 3, 1, 2, 1)
+
+        assertEquals(listOf(3, 2), values.leastCommon(2))
+    }
+
+    @Test
+    fun `least common ties keep first appearance order`() {
+        val values = listOf(7, 4, 7, 4, 9)
+
+        // 9 appears once; 7 and 4 appear twice and 7 appeared first.
+        assertEquals(listOf(9, 7, 4), values.leastCommon(3))
     }
 
     @Test

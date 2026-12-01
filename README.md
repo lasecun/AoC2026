@@ -74,11 +74,12 @@ enunciado) y avisa por consola.
 
 | Día | Parte 1 | Parte 2 | Explicación |
 |-----|:-------:|:-------:|-------------|
-| [Día 1](Day1/README.md) | ⭐ | ⏳ | [Day1/README.md](Day1/README.md) |
+| [Día 1](Day1/README.md) | ⭐ | ⭐ | [Day1/README.md](Day1/README.md) |
 
 ## Utilidades compartidas (`:Util`)
 
 - `Inputs.load(day, problem)`: localiza y lee el input del puzle.
 - `Iterable<T>.frequencies()`: cuenta apariciones de cada valor.
 - `Iterable<T>.mostCommon(n)`: devuelve los `n` valores más frecuentes.
+- `Iterable<T>.leastCommon(n)`: devuelve los `n` valores menos frecuentes.
 - `Iterable<Long>.product()` / `Iterable<Int>.product()`: producto de los valores.
