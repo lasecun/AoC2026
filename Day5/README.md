@@ -71,13 +71,42 @@ Búsqueda en anchura (BFS) por niveles:
 
 **Resultado con mi input:** `21037`
 
-## Parte 2 — Pendiente
+## Parte 2 — Sin límite de pulsaciones
 
-El enunciado de la parte 2 se desbloquea al resolver la parte 1 en la web de
-Advent of Code; se añadirá en cuanto esté disponible.
+Ahora se pueden pulsar los botones sin límite, pero la pantalla solo admite
+**cuatro dígitos**: si una pulsación fuese a superar `9999`, el botón no hace
+nada y el valor se queda como estaba.
+
+### Solución
+
+Es la **clausura** de `0` bajo los botones, restringida a `0..9999`:
+
+1. Cola con `0` y un array de visitados de tamaño 10 000.
+2. Sacar un valor, aplicar todos los botones con `Microwave.applyCapped` (si el
+   resultado supera `9999`, se descarta y se mantiene el valor).
+3. Encolar los resultados no visitados.
+4. Sumar todos los visitados.
+
+Como el espacio de estados es finito y pequeño, el recorrido termina siempre.
+La lógica de los botones y el parseo viven ahora en `Microwave` (`:Util`) y las
+comparten las dos partes.
+
+- Código: [`problem2/src/main/kotlin/aoc2026/day5/problem2/Solution.kt`](problem2/src/main/kotlin/aoc2026/day5/problem2/Solution.kt)
+- Tests: [`problem2/src/test/kotlin/aoc2026/day5/problem2/SolutionTest.kt`](problem2/src/test/kotlin/aoc2026/day5/problem2/SolutionTest.kt)
+- Complejidad: `O(10000 · b)` en tiempo y `O(10000)` en memoria, con `b`
+  botones. En mi input se alcanzan 8739 valores distintos.
+
+```bash
+./gradlew :Day5:problem2:run
+```
+
+**Resultado del ejemplo:** `35332647`
+
+**Resultado con mi input:** `40146633`
 
 ## Resumen
 
 | Parte | Respuesta (input real) |
 |-------|------------------------|
 | 1     | `21037`                |
+| 2     | `40146633`             |

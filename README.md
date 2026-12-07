@@ -78,7 +78,7 @@ enunciado) y avisa por consola.
 | [Día 2](Day2/README.md) | ⭐ | ⭐ | [Day2/README.md](Day2/README.md) |
 | [Día 3](Day3/README.md) | ⭐ | ⭐ | [Day3/README.md](Day3/README.md) |
 | [Día 4](Day4/README.md) | ⭐ | ⭐ | [Day4/README.md](Day4/README.md) |
-| [Día 5](Day5/README.md) | ⭐ |  | [Day5/README.md](Day5/README.md) |
+| [Día 5](Day5/README.md) | ⭐ | ⭐ | [Day5/README.md](Day5/README.md) |
 
 ## Utilidades compartidas (`:Util`)
 
@@ -89,3 +89,5 @@ enunciado) y avisa por consola.
 - `Iterable<Long>.product()` / `Iterable<Int>.product()`: producto de los valores.
 - `Waypoints.distance(from, to)`: distancia hacia delante entre dos colores del
   patrón `roygbv` del Día 2 (ciclo completo si son el mismo).
+- `Microwave.parse(lines)` / `Microwave.applyCapped(...)`: botones del microondas
+  del Día 5 y aplicación respetando el límite de cuatro dígitos.

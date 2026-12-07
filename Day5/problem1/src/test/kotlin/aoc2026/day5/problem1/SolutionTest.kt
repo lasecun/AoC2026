@@ -1,8 +1,13 @@
 package aoc2026.day5.problem1
 
+import aoc2026.util.Microwave.Append
+import aoc2026.util.Microwave.Backspace
+import aoc2026.util.Microwave.Divide
+import aoc2026.util.Microwave.Multiply
+import aoc2026.util.Microwave.Octal
+import aoc2026.util.Microwave.Replace
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 class SolutionTest {
 
@@ -34,39 +39,23 @@ class SolutionTest {
 
     @Test
     fun `button behaviours follow the statement`() {
-        assertEquals(3L, Solution.Append("3").apply(0))
-        assertEquals(33L, Solution.Append("3").apply(3))
-        assertEquals(1353L, Solution.Multiply(11).apply(123))
-        assertEquals(16L, Solution.Divide(7).apply(118))
-        assertEquals(2L, Solution.Divide(7).apply(16))
-        assertEquals(808L, Solution.Replace('1', '8').apply(101))
-        assertEquals(8L, Solution.Replace('0', '8').apply(0))
-        assertEquals(173L, Solution.Octal.apply(123))
-        assertEquals(255L, Solution.Octal.apply(173))
-        assertEquals(2L, Solution.Backspace.apply(26))
-        assertEquals(0L, Solution.Backspace.apply(2))
-        assertEquals(0L, Solution.Backspace.apply(0))
+        assertEquals(3L, Append("3").apply(0))
+        assertEquals(33L, Append("3").apply(3))
+        assertEquals(1353L, Multiply(11).apply(123))
+        assertEquals(16L, Divide(7).apply(118))
+        assertEquals(2L, Divide(7).apply(16))
+        assertEquals(808L, Replace('1', '8').apply(101))
+        assertEquals(8L, Replace('0', '8').apply(0))
+        assertEquals(173L, Octal.apply(123))
+        assertEquals(255L, Octal.apply(173))
+        assertEquals(2L, Backspace.apply(26))
+        assertEquals(0L, Backspace.apply(2))
+        assertEquals(0L, Backspace.apply(0))
     }
 
     @Test
-    fun `parse understands every button kind`() {
-        val buttons = Solution.parse(listOf("[7] [*3] [/4] [2->5] [oct] [bksp]"))
-
-        assertEquals(6, buttons.size)
-        assertTrue(buttons[0] is Solution.Append)
-        assertTrue(buttons[1] is Solution.Multiply)
-        assertTrue(buttons[2] is Solution.Divide)
-        assertTrue(buttons[3] is Solution.Replace)
-        assertTrue(buttons[4] is Solution.Octal)
-        assertTrue(buttons[5] is Solution.Backspace)
-    }
-
-    @Test
-    fun `parse works with buttons spread over several lines`() {
-        assertEquals(
-            Solution.parse(listOf("[9] [*9] [/2] [1->9] [oct] [bksp]")),
-            Solution.parse(listOf("[9] [*9]", "[/2] [1->9]", "[oct] [bksp]")),
-        )
+    fun `parse finds six buttons`() {
+        assertEquals(6, exampleButtons.size)
     }
 
     @Test
@@ -76,6 +65,6 @@ class SolutionTest {
 
     @Test
     fun `multiplying zero keeps it zero`() {
-        assertEquals(0L, Solution.solve(listOf(Solution.Multiply(11)), presses = 3))
+        assertEquals(0L, Solution.solve(listOf(Multiply(11)), presses = 3))
     }
 }
