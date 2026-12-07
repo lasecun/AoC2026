@@ -78,6 +78,7 @@ enunciado) y avisa por consola.
 | [Día 2](Day2/README.md) | ⭐ | ⭐ | [Day2/README.md](Day2/README.md) |
 | [Día 3](Day3/README.md) | ⭐ | ⭐ | [Day3/README.md](Day3/README.md) |
 | [Día 4](Day4/README.md) | ⭐ | ⭐ | [Day4/README.md](Day4/README.md) |
+| [Día 5](Day5/README.md) | ⭐ |  | [Day5/README.md](Day5/README.md) |
 
 ## Utilidades compartidas (`:Util`)
 
