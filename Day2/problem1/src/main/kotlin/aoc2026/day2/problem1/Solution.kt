@@ -1,6 +1,7 @@
 package aoc2026.day2.problem1
 
 import aoc2026.util.Inputs
+import aoc2026.util.Waypoints
 
 /**
  * Day 2 — Part 1: Fulminating Farmland.
@@ -12,24 +13,16 @@ import aoc2026.util.Inputs
  */
 object Solution {
 
-    /** Colors in waypoint order; the robot starts at index 0 (red). */
-    private const val COLORS = "roygbv"
-
     fun parse(lines: List<String>): String =
         lines.joinToString(separator = "") { it.trim() }.lowercase()
 
     fun solve(program: String): Long {
-        var current = 0
+        var current = Waypoints.COLORS.first()
         var total = 0L
 
         for (color in program) {
-            val target = COLORS.indexOf(color)
-            require(target >= 0) { "Unknown waypoint color: '$color'" }
-
-            // Always move forward, and a full cycle when the color does not change.
-            val distance = (target - current).mod(COLORS.length).takeIf { it != 0 } ?: COLORS.length
-            total += distance
-            current = target
+            total += Waypoints.distance(current, color)
+            current = color
         }
 
         return total
