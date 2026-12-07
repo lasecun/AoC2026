@@ -56,13 +56,43 @@ solución.
 
 **Resultado con mi input:** `7893`
 
-## Parte 2 — Pendiente
+## Parte 2 — Un único barcode gigante
 
-El enunciado de la parte 2 se desbloquea al resolver la parte 1 en la web de
-Advent of Code; se añadirá en cuanto esté disponible.
+El documento no era una lista: **quitando los saltos de línea** queda un solo
+barcode larguísimo que hay que reimprimir. El problema es el mismo de la parte 1,
+solo que sobre la cadena concatenada.
+
+### Solución
+
+`parse` une todas las líneas sin separador (ignorando líneas vacías) y `solve`
+busca el periodo mínimo igual que en la parte 1:
+
+1. Probar `p = 1, 2, 3, …`.
+2. Comprobar que no haya dos posiciones conocidas con el mismo `i mod p` y
+   colores distintos.
+3. El primer `p` válido es la respuesta.
+
+Con el documento del ejemplo (70 caracteres tras concatenar) el mínimo es `16`,
+p. ej. con `rrovbrgogryybvro`.
+
+- Código: [`problem2/src/main/kotlin/aoc2026/day4/problem2/Solution.kt`](problem2/src/main/kotlin/aoc2026/day4/problem2/Solution.kt)
+- Tests: [`problem2/src/test/kotlin/aoc2026/day4/problem2/SolutionTest.kt`](problem2/src/test/kotlin/aoc2026/day4/problem2/SolutionTest.kt)
+- Complejidad: `O(L²)` en el peor caso (`L` la longitud concatenada), aunque en
+  la práctica cada periodo falla enseguida. En mi input `L = 20000`. La
+  minimalidad se comprueba exhaustivamente: se descartan todos los periodos
+  menores que `1995` antes de aceptarlo.
+
+```bash
+./gradlew :Day4:problem2:run
+```
+
+**Resultado del ejemplo:** `16`
+
+**Resultado con mi input:** `1995`
 
 ## Resumen
 
 | Parte | Respuesta (input real) |
 |-------|------------------------|
 | 1     | `7893`                 |
+| 2     | `1995`                 |
