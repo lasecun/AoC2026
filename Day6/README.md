@@ -63,6 +63,9 @@ recuperarlas:
 
 Como el centro es único, no hace falta decidir la orientación de la cuadrícula.
 
+El parseo y la reconstrucción de coordenadas viven en `GridGraph` (`:Util`), para
+poder reutilizarlos en la parte 2.
+
 - Código: [`problem1/src/main/kotlin/aoc2026/day6/problem1/Solution.kt`](problem1/src/main/kotlin/aoc2026/day6/problem1/Solution.kt)
 - Tests: [`problem1/src/test/kotlin/aoc2026/day6/problem1/SolutionTest.kt`](problem1/src/test/kotlin/aoc2026/day6/problem1/SolutionTest.kt)
 - Complejidad: `O(V + E) = O(N²)` en tiempo y memoria, con dos recorridos BFS.
@@ -76,8 +79,52 @@ Como el centro es único, no hace falta decidir la orientación de la cuadrícul
 
 **Resultado con mi input:** `922`
 
+## Parte 2 — Orientar la cuadrícula
+
+Ahora conocemos la posición exacta de tres luces de referencia:
+
+| Luz | Coordenadas |
+|-----|-------------|
+| `1` | `47,30`     |
+| `2` | `29,59`     |
+| `3` | `56,35`     |
+
+Hay que aplicar el giro/reflejo y la traslación que llevan esas tres luces a sus
+coordenadas y, después, calcular dónde queda la luz `2026`.
+
+### Solución
+
+Las coordenadas recuperadas en la parte 1 son correctas salvo una simetría del
+cuadrado: identidad, tres rotaciones o cuatro reflexiones. Son solo ocho
+posibilidades. Para cada una:
+
+1. Aplicar la transformación lineal a la luz `1`.
+2. Calcular la traslación necesaria para que caiga en `47,30`.
+3. Comprobar si las luces `2` y `3` caen también en `29,59` y `56,35`.
+
+La transformación que cumple las tres condiciones es la correcta. Una vez
+encontrada, se aplica a la luz `2026`. Todo se hace con aritmética entera, sin
+necesidad de ángulos ni coma flotante.
+
+En el ejemplo pequeño, con las luces `1`, `2` y `3` en `11,20`, `10,22` y
+`12,20`, la luz `7` acaba en `12,22`.
+
+- Código: [`problem2/src/main/kotlin/aoc2026/day6/problem2/Solution.kt`](problem2/src/main/kotlin/aoc2026/day6/problem2/Solution.kt)
+- Tests: [`problem2/src/test/kotlin/aoc2026/day6/problem2/SolutionTest.kt`](problem2/src/test/kotlin/aoc2026/day6/problem2/SolutionTest.kt)
+- Complejidad: `O(V + E) = O(N²)` para reconstruir la cuadrícula y `O(1)`
+  adicional para probar las ocho simetrías.
+
+```bash
+./gradlew :Day6:problem2:run
+```
+
+**Resultado del ejemplo:** `12,22`
+
+**Resultado con mi input:** `33,42`
+
 ## Resumen
 
 | Parte | Respuesta (input real) |
 |-------|------------------------|
 | 1     | `922`                  |
+| 2     | `33,42`                |

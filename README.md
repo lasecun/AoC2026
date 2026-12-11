@@ -79,7 +79,7 @@ enunciado) y avisa por consola.
 | [Día 3](Day3/README.md) | ⭐ | ⭐ | [Day3/README.md](Day3/README.md) |
 | [Día 4](Day4/README.md) | ⭐ | ⭐ | [Day4/README.md](Day4/README.md) |
 | [Día 5](Day5/README.md) | ⭐ | ⭐ | [Day5/README.md](Day5/README.md) |
-| [Día 6](Day6/README.md) | ⭐ | — | [Day6/README.md](Day6/README.md) |
+| [Día 6](Day6/README.md) | ⭐ | ⭐ | [Day6/README.md](Day6/README.md) |
 
 ## Utilidades compartidas (`:Util`)
 
@@ -92,3 +92,6 @@ enunciado) y avisa por consola.
   patrón `roygbv` del Día 2 (ciclo completo si son el mismo).
 - `Microwave.parse(lines)` / `Microwave.applyCapped(...)`: botones del microondas
   del Día 5 y aplicación respetando el límite de cuatro dígitos.
+- `GridGraph.parse(lines)` / `GridGraph.coordinates` / `GridGraph.middleId()`:
+  grafo de cuadrícula sin coordenadas del Día 6, reconstrucción de posiciones y
+  localización de la luz central.
