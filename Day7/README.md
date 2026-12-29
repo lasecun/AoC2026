@@ -75,6 +75,54 @@ es `O(n)` en tiempo y `O(n)` en memoria.
 - Código: [`problem1/src/main/kotlin/aoc2026/day7/problem1/Solution.kt`](problem1/src/main/kotlin/aoc2026/day7/problem1/Solution.kt)
 - Tests: [`problem1/src/test/kotlin/aoc2026/day7/problem1/SolutionTest.kt`](problem1/src/test/kotlin/aoc2026/day7/problem1/SolutionTest.kt)
 
-## Parte 2
+## Parte 2 — La X gigante
 
-Pendiente de enunciado.
+Los Elfos no saben dónde está enterrado el barril, pero recuerdan que lo
+enterraron **bajo una X gigante**. Al revisar las instrucciones hay una
+localización llamada literalmente `X` (aparece en `HF is between WQGKGN and X`):
+la "X gigante" es esa localización, y hay que calcular sus coordenadas.
+
+`X` no está en el componente de `SHOVEL`, sino en otro mucho mayor (761
+localizaciones), y ahí la propagación de la parte 1 se queda atascada: hay ciclos
+de instrucciones `between` que no se pueden resolver aplicando reglas locales
+(por ejemplo, tres puntos que son el punto medio de los otros dos solo pueden
+resolverse planteando el sistema de ecuaciones).
+
+### Solución
+
+1. Se filtra el componente conectado con `X` (igualmente para evitar el ruido).
+2. Las instrucciones `from` (desplazamientos) se fusionan con un **union-find con
+   desplazamientos**: cada localización queda como `valor(raíz) + offset`, lo que
+   reduce el sistema a un grupo rígido por conexión.
+3. Las instrucciones `at` y `between` se convierten en **ecuaciones lineales**
+   sobre las coordenadas de cada grupo:
+   - `X is at px,py` → `v(X) = p − offset(X)`
+   - `Z is between X and Y` → `2·v(Z) − v(X) − v(Y) = off(X) + off(Y) − 2·off(Z)`
+4. Se resuelven los dos ejes por separado con **eliminación de Gauss-Jordan** con
+   pivoteo parcial.
+5. Se comprueba el residuo del sistema y se redondea a entero (las coordenadas
+   del puzle son enteras).
+
+Para este input el sistema reducido tiene 484 grupos en lugar de 761
+localizaciones. La complejidad es `O(k³)` en tiempo y `O(k²)` en memoria, con `k`
+grupos rígidos.
+
+### Resultados
+
+| | |
+|---|---|
+| Input real | `11310,17924` |
+
+```bash
+./gradlew :Day7:problem2:run
+```
+
+- Código: [`problem2/src/main/kotlin/aoc2026/day7/problem2/Solution.kt`](problem2/src/main/kotlin/aoc2026/day7/problem2/Solution.kt)
+- Tests: [`problem2/src/test/kotlin/aoc2026/day7/problem2/SolutionTest.kt`](problem2/src/test/kotlin/aoc2026/day7/problem2/SolutionTest.kt)
+
+## Resumen
+
+| Parte | Respuesta (input real) |
+|-------|------------------------|
+| 1     | `11800,11207`          |
+| 2     | `11310,17924`          |
