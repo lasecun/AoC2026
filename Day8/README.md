@@ -45,6 +45,46 @@ Para este input hacen falta **54 pasos** y la cadena final tiene **1493 letras**
 ./gradlew :Day8:problem1:run
 ```
 
-## Parte 2
+## Parte 2 — El salto de 10¹⁴
 
-Pendiente de enunciado.
+El protocolo de seguridad cambia: hay que sumar `100000000000000` (10¹⁴) a
+`Password start`. La cadena extendida tendría del orden de 10¹⁴ letras (unos 14
+millones de pasos), así que es imposible construirla en memoria.
+
+La solución es calcular **cada letra por su posición**, descendiendo por los
+pasos sin materializar la cadena:
+
+```
+S(n) = S(n-1) + reverse(S(n-1)[n-1 .. 2n-2])
+```
+
+- Si la posición cae en `S(n-1)`, se reduce el paso; además se salta directamente
+  al **menor paso cuya cadena cubre esa posición**, evitando retroceder paso a
+  paso (se saltan millones de pasos de golpe).
+- Si la posición cae en el bloque añadido en el paso `n`, se refleja:
+  `bloque[j] = S(n-1)[2n-2-j]`, y se sigue con `n-1`.
+
+Cada letra toca solo un puñado de pasos, así que la contraseña completa se
+calcula prácticamente al instante (`O(length × h)`, con `h` el número de saltos,
+muy pequeño; memoria `O(1)`).
+
+### Resultados
+
+| | |
+|---|---|
+| Ejemplo (`abcde`, 60) | `edebcaac` |
+| Input real | `vmmjdpsjqvpkmjds` |
+
+```bash
+./gradlew :Day8:problem2:run
+```
+
+- Código: [`problem2/src/main/kotlin/aoc2026/day8/problem2/Solution.kt`](problem2/src/main/kotlin/aoc2026/day8/problem2/Solution.kt)
+- Tests: [`problem2/src/test/kotlin/aoc2026/day8/problem2/SolutionTest.kt`](problem2/src/test/kotlin/aoc2026/day8/problem2/SolutionTest.kt)
+
+## Resumen
+
+| Parte | Respuesta (input real) |
+|-------|------------------------|
+| 1     | `kpsjpdjmkpdqvmkp`     |
+| 2     | `vmmjdpsjqvpkmjds`     |
