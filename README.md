@@ -80,6 +80,7 @@ enunciado) y avisa por consola.
 | [Día 4](Day4/README.md) | ⭐ | ⭐ | [Day4/README.md](Day4/README.md) |
 | [Día 5](Day5/README.md) | ⭐ | ⭐ | [Day5/README.md](Day5/README.md) |
 | [Día 6](Day6/README.md) | ⭐ | ⭐ | [Day6/README.md](Day6/README.md) |
+| [Día 7](Day7/README.md) | ⭐ | ⏳ | [Day7/README.md](Day7/README.md) |
 
 ## Utilidades compartidas (`:Util`)
 
@@ -95,3 +96,5 @@ enunciado) y avisa por consola.
 - `GridGraph.parse(lines)` / `GridGraph.coordinates` / `GridGraph.middleId()`:
   grafo de cuadrícula sin coordenadas del Día 6, reconstrucción de posiciones y
   localización de la luz central.
+- `Point`: coordenadas 2D en `Long` con suma, resta, escala y punto medio exacto
+  (`midpoint` / `midpointOrNull`).
